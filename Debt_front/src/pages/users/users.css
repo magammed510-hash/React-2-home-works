@@ -24,7 +24,9 @@
   margin-top: 4px;
 }
 
-.user-list .badge {
+.user-list .badge,
+.user-list .badge-green,
+.user-list .badge-red {
   margin-left: auto;
   flex-shrink: 0;
 }

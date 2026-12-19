@@ -56,11 +56,11 @@
   transition: left 0.2s;
 }
 
-.toggle.on {
+.toggle[aria-pressed="true"] {
   background: #205bb5;
 }
 
-.toggle.on::after {
+.toggle[aria-pressed="true"]::after {
   left: 23px;
 }
 
@@ -80,7 +80,7 @@
   cursor: pointer;
 }
 
-.lang.on {
+.lang[aria-pressed="true"] {
   border-color: #205bb5;
   color: #205bb5;
   background: #eaf1fe;
@@ -118,7 +118,7 @@
   color: #e5e7eb;
 }
 
-:where(body.dark) .lang.on {
+:where(body.dark) .lang[aria-pressed="true"] {
   background: #1f2a44;
 }
 
@@ -126,11 +126,11 @@
   background: #1b1f29;
 }
 
-body.dark .toggle.on {
+body.dark .toggle[aria-pressed="true"] {
   background: #8cbaff;
 }
 
-body.dark .lang.on {
+body.dark .lang[aria-pressed="true"] {
   border-color: #8cbaff;
   color: #8cbaff;
 }

@@ -27,6 +27,21 @@ export const createPaymentSchema = z.object({
   paid_at: z.string().optional(),
 });
 
-export type CreateDebtInput = z.infer<typeof createDebtSchema>;
-export type UpdateDebtInput = z.infer<typeof updateDebtSchema>;
-export type CreatePaymentInput = z.infer<typeof createPaymentSchema>;
+export type CreateDebtInput = {
+  contact_id: string;
+  direction: 'they_owe_me' | 'i_owe_them';
+  amount: number;
+  currency: string;
+  description?: string;
+  due_date?: string;
+};
+
+export type UpdateDebtInput = Partial<CreateDebtInput> & {
+  status?: 'pending' | 'partial' | 'paid';
+};
+
+export type CreatePaymentInput = {
+  amount: number;
+  note?: string;
+  paid_at?: string;
+};

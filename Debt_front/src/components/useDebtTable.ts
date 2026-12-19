@@ -38,25 +38,25 @@ export function useDebtTable(archive) {
   });
 
   const textToFind = search.toLowerCase();
-  const list = debts.filter((debt) => {
-    const isPaid = debt.status === 'paid';
+  const list = debts.filter((elem) => {
+    const isPaid = elem.status === 'paid';
     if (archive && !isPaid) return false;
     if (!archive && isPaid) return false;
-    if (contact && debt.contact_id !== contact) return false;
-    if (folder && debt.folder_id !== folder) return false;
+    if (contact && elem.contact_id !== contact) return false;
+    if (folder && elem.folder_id !== folder) return false;
 
-    return debt.contact_name.toLowerCase().includes(textToFind);
+    return elem.contact_name.toLowerCase().includes(textToFind);
   });
 
-  function searchText(event: React.ChangeEvent<HTMLInputElement>) {
+  function searchText(event) {
     setSearch(event.target.value);
   }
 
-  function changeFolder(event: React.ChangeEvent<HTMLSelectElement>) {
+  function changeFolder(event) {
     setFolder(event.target.value);
   }
 
-  function changeContact(event: React.ChangeEvent<HTMLSelectElement>) {
+  function changeContact(event) {
     setContact(event.target.value);
   }
 

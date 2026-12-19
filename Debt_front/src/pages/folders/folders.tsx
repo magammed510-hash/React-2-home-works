@@ -30,22 +30,22 @@ const Folders = () => {
       </div>
 
       <div className="folders">
-        {folderList.map((folder) => {
-          const owesMe = sumFolder(folder.id, 'they_owe_me');
-          const iOwe = sumFolder(folder.id, 'i_owe_them');
+        {folderList.map((elem) => {
+          const owesMe = sumFolder(elem.id, 'they_owe_me');
+          const iOwe = sumFolder(elem.id, 'i_owe_them');
           return (
-            <div key={folder.id} className="card folder">
+            <div key={elem.id} className="folder">
               <button
                 className="open-folder"
-                aria-label={folder.name}
-                onClick={() => openDetails(folder)}
+                title={elem.name}
+                onClick={() => openDetails(elem)}
               />
               <div className="folder-head">
-                <h3>{folder.name}</h3>
-                {folder.id && (
+                <h3>{elem.name}</h3>
+                {elem.id && (
                   <button
-                    className="small danger"
-                    onClick={() => removeFolder(folder.id)}
+                    className="danger"
+                    onClick={() => removeFolder(elem.id)}
                   >
                     {t('delete')}
                   </button>
@@ -68,33 +68,33 @@ const Folders = () => {
         })}
       </div>
 
-      <dialog className="payment-dialog" ref={dialog} aria-label={selected.name}>
-        <div className="modal small-modal">
+      <dialog className="payment-dialog" ref={dialog} title={selected.name}>
+        <div className="small-modal">
           <div className="folder-head">
             <h3>{selected.name}</h3>
             <button
               className="small"
-              aria-label={t('cancel')}
+              title={t('cancel')}
               onClick={closeDetails}
             >
               ×
             </button>
           </div>
           {list.length === 0 && <p className="muted">{t('empty')}</p>}
-          {list.map((debt) => {
-            const lent = debt.direction === 'they_owe_me';
+          {list.map((elem) => {
+            const lent = elem.direction === 'they_owe_me';
             return (
-              <div className="folder-debt" key={debt.id}>
-                <strong>{debt.contact_name}</strong>
+              <div className="folder-debt" key={elem.id}>
+                <strong>{elem.contact_name}</strong>
                 <div className="folder-row">
                   {lent ? t('lent') : t('borrowed')}
                   <span className={lent ? 'green-text' : 'red-text'}>
-                    {money(debt.amount)} TJS
+                    {money(elem.amount)} TJS
                   </span>
                 </div>
                 <div className="folder-row">
                   {lent ? t('owesMe') : t('iOwe')}
-                  <span>{money(debt.amount - debt.paid)} TJS</span>
+                  <span>{money(elem.amount - elem.paid)} TJS</span>
                 </div>
               </div>
             );
@@ -105,7 +105,7 @@ const Folders = () => {
       {open && (
         <div className="overlay" onClick={clickOutside}>
           <form
-            className="modal small-modal"
+            className="small-modal"
             onSubmit={onSubmit}
           >
             <h2 className="modal-title">{t('addFolder')}</h2>

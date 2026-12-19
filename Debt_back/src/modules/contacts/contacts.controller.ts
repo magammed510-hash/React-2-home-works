@@ -1,9 +1,10 @@
+import { z } from 'zod';
 import { asyncHandler } from '../../utils/asyncHandler';
 import { AuthRequest } from '../../middleware/auth';
 import * as service from './contacts.service';
 
 export const list = asyncHandler<AuthRequest>(async (req, res) => {
-  const folderId = typeof req.query.folder_id === 'string' ? req.query.folder_id : undefined;
+  const folderId = z.string().safeParse(req.query.folder_id).data;
   res.json(await service.list(req.user!.id, folderId));
 });
 

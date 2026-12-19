@@ -28,7 +28,7 @@ const Debts = () => {
       <h1>{t('debts')}</h1>
       {totals && (
         <div className="cards">
-          <div className="card stat">
+          <div className="stat">
             <div className="stat-text">
               <p>{t('netTotal')}</p>
               <h3 className="orange-text">
@@ -36,7 +36,7 @@ const Debts = () => {
               </h3>
             </div>
           </div>
-          <div className="card stat">
+          <div className="stat">
             <div className="stat-text">
               <p>{t('owesMe')}</p>
               <h3 className="green-text">
@@ -44,7 +44,7 @@ const Debts = () => {
               </h3>
             </div>
           </div>
-          <div className="card stat">
+          <div className="stat">
             <div className="stat-text">
               <p>{t('iOwe')}</p>
               <h3 className="red-text">
@@ -70,17 +70,17 @@ const Debts = () => {
           <div className="filters">
             <select value={contact} onChange={changeContact}>
               <option value="">{t('allContacts')}</option>
-              {contacts.map((person) => (
-                <option key={person.id} value={person.id}>
-                  {person.name}
+              {contacts.map((elem) => (
+                <option key={elem.id} value={elem.id}>
+                  {elem.name}
                 </option>
               ))}
             </select>
             <select value={folder} onChange={changeFolder}>
               <option value="">{t('allFolders')}</option>
-              {folders.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
+              {folders.map((elem) => (
+                <option key={elem.id} value={elem.id}>
+                  {elem.name}
                 </option>
               ))}
             </select>
@@ -97,15 +97,15 @@ const Debts = () => {
               </tr>
             </thead>
             <tbody>
-              {list.map((debt) => {
-                const { owedToMe, percent, details } = debtInfo(debt);
+              {list.map((elem) => {
+                const { owedToMe, percent, details } = debtInfo(elem);
                 return (
-                  <tr key={debt.id}>
+                  <tr key={elem.id}>
                     <td>
                       <div className="person">
                         <div>
                           <h4>
-                            {debt.contact_name}{' '}
+                            {elem.contact_name}{' '}
 
                           </h4>
                           <p className="muted">
@@ -117,14 +117,14 @@ const Debts = () => {
                     <td>
                       <h4 className={owedToMe ? 'green-text' : 'red-text'}>
                         {owedToMe ? '+' : '-'}
-                        {money(debt.amount - debt.paid)} <small>TJS</small>
+                        {money(elem.amount - elem.paid)} <small>TJS</small>
                       </h4>
 
                     </td>
                     <td>
                       <div className="progress-top">
                         <span className="muted">
-                          {money(debt.paid)} / {money(debt.amount)}
+                          {money(elem.paid)} / {money(elem.amount)}
                         </span>
                         <span className={owedToMe ? 'green-text' : 'red-text'}>
                           {percent}
@@ -137,15 +137,15 @@ const Debts = () => {
                         />
                       </div>
                     </td>
-                    <td className="muted">{debtDates(debt)}</td>
+                    <td className="muted">{debtDates(elem)}</td>
                     <td>
                       <div className="actions">
-                        <button className="small" onClick={() => openPay(debt)}>
+                        <button className="small" onClick={() => openPay(elem)}>
                           {t('pay')}
                         </button>
                         <button
-                          className="small danger"
-                          onClick={() => removeDebt(debt.id)}
+                          className="danger"
+                          onClick={() => removeDebt(elem.id)}
                         >
                           {t('delete')}
                         </button>
@@ -156,16 +156,16 @@ const Debts = () => {
               })}
             </tbody>
           </table>
-          {list.length === 0 && <p className="center muted">{t('empty')}</p>}
+          {list.length === 0 && <p className="empty">{t('empty')}</p>}
         </div>
       )}
       <dialog
         className="payment-dialog"
         ref={dialog}
-        aria-label={t('pay')}
+        title={t('pay')}
         onCancel={cancelPay}
       >
-        <form className="modal small-modal" onSubmit={savePay}>
+        <form className="small-modal" onSubmit={savePay}>
           <h2 className="modal-title">
             {t('pay')} · {name}
           </h2>

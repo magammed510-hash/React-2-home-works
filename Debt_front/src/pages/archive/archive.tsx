@@ -37,17 +37,17 @@ const Archive = () => {
           <div className="filters">
             <select value={contact} onChange={changeContact}>
               <option value="">{t('allContacts')}</option>
-              {contacts.map((person) => (
-                <option key={person.id} value={person.id}>
-                  {person.name}
+              {contacts.map((elem) => (
+                <option key={elem.id} value={elem.id}>
+                  {elem.name}
                 </option>
               ))}
             </select>
             <select value={folder} onChange={changeFolder}>
               <option value="">{t('allFolders')}</option>
-              {folders.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
+              {folders.map((elem) => (
+                <option key={elem.id} value={elem.id}>
+                  {elem.name}
                 </option>
               ))}
             </select>
@@ -64,15 +64,15 @@ const Archive = () => {
               </tr>
             </thead>
             <tbody>
-              {list.map((debt) => {
-                const { owedToMe, percent, details } = debtInfo(debt);
+              {list.map((elem) => {
+                const { owedToMe, percent, details } = debtInfo(elem);
                 return (
-                  <tr key={debt.id}>
+                  <tr key={elem.id}>
                     <td>
                       <div className="person">
                         <div>
                           <h4>
-                            {debt.contact_name}{' '}
+                            {elem.contact_name}{' '}
                             <span className="badge">{t('closed')}</span>
                           </h4>
                           <p className="muted">
@@ -84,16 +84,16 @@ const Archive = () => {
                     <td>
                       <h4 className={owedToMe ? 'green-text' : 'red-text'}>
                         {owedToMe ? '+' : '-'}
-                        {money(debt.amount - debt.paid)} <small>TJS</small>
+                        {money(elem.amount - elem.paid)} <small>TJS</small>
                       </h4>
                         <p className="muted">
-                          {t('total')}: {money(debt.amount)}
+                          {t('total')}: {money(elem.amount)}
                         </p>
                     </td>
                     <td>
                       <div className="progress-top">
                         <span className="muted">
-                          {money(debt.paid)} / {money(debt.amount)}
+                          {money(elem.paid)} / {money(elem.amount)}
                         </span>
                         <span className={owedToMe ? 'green-text' : 'red-text'}>
                           {percent}
@@ -106,13 +106,13 @@ const Archive = () => {
                         />
                       </div>
                     </td>
-                    <td className="muted">{debt.description}</td>
+                    <td className="muted">{elem.description}</td>
                     <td>
                       <div className="actions">
 
                         <button
-                          className="small danger"
-                          onClick={() => removeDebt(debt.id)}
+                          className="danger"
+                          onClick={() => removeDebt(elem.id)}
                         >
                           {t('delete')}
                         </button>
@@ -123,9 +123,9 @@ const Archive = () => {
               })}
             </tbody>
           </table>
-          {list.length === 0 && <p className="center muted">{t('empty')}</p>}
+          {list.length === 0 && <p className="empty">{t('empty')}</p>}
         </div>
-      )}
+      )}  
     </div>
   );
 };

@@ -41,7 +41,8 @@ textarea:focus {
   border-color: #205bb5;
 }
 
-.btn {
+.btn,
+.login-btn {
   height: 44px;
   padding: 0 20px;
   border: none;
@@ -57,7 +58,8 @@ textarea:focus {
   cursor: pointer;
 }
 
-.btn:disabled {
+.btn:disabled,
+.login-btn:disabled {
   opacity: 0.7;
 }
 
@@ -69,7 +71,8 @@ textarea:focus {
   cursor: pointer;
 }
 
-.small {
+.small,
+.danger {
   height: 32px;
   padding: 0 12px;
   border-radius: 3px;
@@ -79,7 +82,7 @@ textarea:focus {
   cursor: pointer;
 }
 
-.small.danger {
+.danger {
   color: #c83232;
 }
 
@@ -97,12 +100,14 @@ textarea:focus {
   background: #fde8e8;
 }
 
-.muted {
+.muted,
+.empty {
   color: #555;
   font-size: 14px;
 }
 
-.center {
+.center,
+.empty {
   text-align: center;
   padding: 20px;
 }
@@ -119,7 +124,9 @@ textarea:focus {
   color: #a95b00;
 }
 
-.badge {
+.badge,
+.badge-green,
+.badge-red {
   padding: 3px 10px;
   border-radius: 3px;
   font-size: 13px;
@@ -127,12 +134,12 @@ textarea:focus {
   color: #555;
 }
 
-.badge.green {
+.badge-green {
   background: #e3f5ec;
   color: #14804a;
 }
 
-.badge.red {
+.badge-red {
   border: 1px solid #c83232;
   background: none;
   color: #c83232;
@@ -156,7 +163,9 @@ textarea:focus {
   font-weight: 600;
 }
 
-.avatar {
+.avatar,
+.big-avatar,
+.profile-avatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -169,13 +178,13 @@ textarea:focus {
   text-transform: uppercase;
 }
 
-.avatar.big {
+.big-avatar {
   width: 48px;
   height: 48px;
   font-size: 22px;
 }
 
-.avatar.huge {
+.profile-avatar {
   width: 80px;
   height: 80px;
   font-size: 36px;
@@ -194,7 +203,8 @@ body.dark {
   border: 1px solid #2c3240;
 }
 
-:where(body.dark) .small {
+:where(body.dark) .small,
+:where(body.dark) .danger {
   border: 1px solid #2c3240;
   background: #1b1f29;
   color: #e5e7eb;
@@ -204,16 +214,19 @@ body.dark {
   background: #3a1d20;
 }
 
-:where(body.dark) .muted {
+:where(body.dark) .muted,
+:where(body.dark) .empty {
   color: #9ca3af;
 }
 
-:where(body.dark) .badge {
+:where(body.dark) .badge,
+:where(body.dark) .badge-green,
+:where(body.dark) .badge-red {
   background: #2c3240;
   color: #9ca3af;
 }
 
-:where(body.dark) .badge.green {
+:where(body.dark) .badge-green {
   background: #173327;
 }
 
@@ -225,7 +238,8 @@ body.dark {
   color: #e5e7eb;
 }
 
-.btn:hover {
+.btn:hover,
+.login-btn:hover {
   background: #17488f;
 }
 
@@ -234,7 +248,7 @@ body.dark {
 }
 
 body.dark .green-text,
-body.dark .badge.green {
+body.dark .badge-green {
   color: #76db9c;
 }
 

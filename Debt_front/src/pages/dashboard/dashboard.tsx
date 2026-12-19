@@ -16,7 +16,7 @@ const Dashboard = () => {
 
       {totals && (
         <div className="cards">
-          <div className="card stat">
+          <div className="stat">
             <div className="stat-text">
               <p>{t('netTotal')}</p>
               <h3 className="orange-text">
@@ -24,7 +24,7 @@ const Dashboard = () => {
               </h3>
             </div>
           </div>
-          <div className="card stat">
+          <div className="stat">
             <div className="stat-text">
               <p>{t('owesMe')}</p>
               <h3 className="green-text">
@@ -32,7 +32,7 @@ const Dashboard = () => {
               </h3>
             </div>
           </div>
-          <div className="card stat">
+          <div className="stat">
             <div className="stat-text">
               <p>{t('iOwe')}</p>
               <h3 className="red-text">
@@ -50,19 +50,19 @@ const Dashboard = () => {
             <span className="muted">{year}</span>
           </div>
           <div className="legend">
-            <span className="dot green" /> {t('lent')}
-            <span className="dot red" /> {t('borrowed')}
+            <span className="green-dot" /> {t('lent')}
+            <span className="red-dot" /> {t('borrowed')}
           </div>
           <div className="chart">
-            {['3k', '2k', '1k', '0k'].map((label) => (
-              <div className="chart-row" key={label}>
-                {label}
+            {['3k', '2k', '1k', '0k'].map((elem) => (
+              <div className="chart-row" key={elem}>
+                {elem}
                 <div className="chart-line" />
               </div>
             ))}
             <div className="months">
-              {months.map((month) => (
-                <span key={month}>{month}</span>
+              {months.map((elem) => (
+                <span key={elem}>{elem}</span>
               ))}
             </div>
           </div>
@@ -73,19 +73,19 @@ const Dashboard = () => {
           {summary?.recent_payments.length === 0 && (
             <p className="muted">{t('empty')}</p>
           )}
-          {summary?.recent_payments.map((payment) => {
-            const { outgoing, color, sign, date } = paymentInfo(payment);
+          {summary?.recent_payments.map((elem) => {
+            const { outgoing, color, sign, date } = paymentInfo(elem);
             return (
-              <div key={payment.id} className="payment">
+              <div key={elem.id} className="payment">
                 <div className="grow">
-                  <h4>{payment.contact_name}</h4>
+                  <h4>{elem.contact_name}</h4>
                   <p className="muted">{date}</p>
                 </div>
                 <div className="right">
                   <h4 className={color + '-text'}>
-                    {sign}{money(payment.amount)}
+                    {sign}{money(elem.amount)}
                   </h4>
-                  <span className={'badge ' + color}>
+                  <span className={'badge-' + color}>
                     {outgoing ? t('outgoing') : t('incoming')}
                   </span>
                 </div>

@@ -13,11 +13,11 @@ export function useUsers() {
   });
 
   const textToFind = search.trim().toLowerCase();
-  const list = users.filter((user) => {
-    return user.username.toLowerCase().includes(textToFind);
+  const list = users.filter((elem) => {
+    return elem.username.toLowerCase().includes(textToFind);
   });
 
-  function searchText(event: React.ChangeEvent<HTMLInputElement>) {
+  function searchText(event) {
     setSearch(event.target.value);
   }
 

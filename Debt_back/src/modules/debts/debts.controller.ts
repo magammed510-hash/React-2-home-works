@@ -1,9 +1,10 @@
+import { z } from 'zod';
 import { asyncHandler } from '../../utils/asyncHandler';
 import { AuthRequest } from '../../middleware/auth';
 import * as service from './debts.service';
 
 function strOrUndef(v: unknown): string | undefined {
-  return typeof v === 'string' ? v : undefined;
+  return z.string().safeParse(v).data;
 }
 
 export const list = asyncHandler<AuthRequest>(async (req, res) => {

@@ -24,6 +24,7 @@ export default {
   amount: 'Сумма',
   progress: 'Прогресс',
   dueDate: 'Срок',
+  badDate: 'Выберите правильную дату с четырёхзначным годом.',
   description: 'Описание',
   actions: 'Действия',
   pay: 'Оплата',

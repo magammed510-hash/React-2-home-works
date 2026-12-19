@@ -67,17 +67,17 @@ export async function summary(userId: string) {
     [userId]
   );
 
-  const totalTheyOwe = totals.find((t) => t.direction === 'they_owe_me')?.total ?? 0;
-  const totalIOwe = totals.find((t) => t.direction === 'i_owe_them')?.total ?? 0;
-  const outTheyOwe = outstanding.find((t) => t.direction === 'they_owe_me')?.outstanding ?? 0;
-  const outIOwe = outstanding.find((t) => t.direction === 'i_owe_them')?.outstanding ?? 0;
+  const totalTheyOwe = totals.find((elem) => elem.direction === 'they_owe_me')?.total ?? 0;
+  const totalIOwe = totals.find((elem) => elem.direction === 'i_owe_them')?.total ?? 0;
+  const outTheyOwe = outstanding.find((elem) => elem.direction === 'they_owe_me')?.outstanding ?? 0;
+  const outIOwe = outstanding.find((elem) => elem.direction === 'i_owe_them')?.outstanding ?? 0;
 
   const counts = { pending: 0, partial: 0, paid: 0, total: 0 };
-  for (const row of statusRows) {
-    const n = Number(row.c);
-    if (row.status === 'pending') counts.pending = n;
-    else if (row.status === 'partial') counts.partial = n;
-    else if (row.status === 'paid') counts.paid = n;
+  for (const elem of statusRows) {
+    const n = Number(elem.c);
+    if (elem.status === 'pending') counts.pending = n;
+    else if (elem.status === 'partial') counts.partial = n;
+    else if (elem.status === 'paid') counts.paid = n;
     counts.total += n;
   }
 

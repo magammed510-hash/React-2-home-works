@@ -18,20 +18,20 @@ const Profile = () => {
     <div className="page">
       <h1>{t('profile')}</h1>
 
-      <div className="card profile-top">
-        <span className="avatar huge">{user.username[0]}</span>
+      <div className="profile-top">
+        <span className="profile-avatar">{user.username[0]}</span>
         <h3>{user.username}</h3>
         <p className="muted">{user.business_name}</p>
       </div>
 
-      <Link to="/users" className="card profile-link">
+      <Link to="/users" className="profile-link">
         <div>
           <h4>{t('users')}</h4>
           <p className="muted">{t('manageUsers')}</p>
         </div>
       </Link>
 
-      <Link to="/contacts" className="card profile-link">
+      <Link to="/contacts" className="profile-link">
         <div>
           <h4>{t('contacts')}</h4>
           <p className="muted">{t('viewContacts')}</p>
@@ -42,19 +42,19 @@ const Profile = () => {
         <h4 className="card-title">{t('settings')}</h4>
         <div className="setting">
           {t('darkMode')}
-          <button className={dark ? 'toggle on' : 'toggle'} onClick={changeTheme} />
+          <button className="toggle" aria-pressed={dark} onClick={changeTheme} />
         </div>
         <div className="setting">
           {t('language')}
         </div>
         <div className="langs">
-          {langs.map((lang) => (
+          {langs.map((elem) => (
             <button
-              key={lang.code}
-              className={i18n.language === lang.code ? 'lang on' : 'lang'}
-              onClick={() => changeLang(lang.code)}
+              key={elem.code}
+              className="lang" aria-pressed={i18n.language === elem.code}
+              onClick={() => changeLang(elem.code)}
             >
-              {lang.label}
+              {elem.label}
             </button>
           ))}
         </div>

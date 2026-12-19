@@ -20,18 +20,18 @@ const Users = () => {
         </div>
 
         <ul className="user-list">
-          {list.map((user) => (
-            <li key={user.id}>
-              <span className="avatar" aria-hidden="true">{user.username.charAt(0).toUpperCase()}</span>
+          {list.map((elem) => (
+            <li key={elem.id}>
+              <span className="avatar" aria-hidden="true">{elem.username.charAt(0).toUpperCase()}</span>
               <div>
-                <strong>{user.username}</strong>
-                <small className="muted">{user.business_name}</small>
+                <strong>{elem.username}</strong>
+                <small className="muted">{elem.business_name}</small>
               </div>
-              <span className="badge green">{t('active')}</span>
+              <span className="badge-green">{t('active')}</span>
             </li>
           ))}
         </ul>
-        {list.length === 0 && <p className="center muted">{t('empty')}</p>}
+        {list.length === 0 && <p className="empty">{t('empty')}</p>}
       </div>
     </div>
   );

@@ -59,10 +59,10 @@ export function useContacts() {
 
   function netTotal(contactId) {
     let total = 0;
-    for (const debt of debts) {
-      if (debt.contact_id !== contactId) continue;
-      const balance = debt.amount - debt.paid;
-      if (debt.direction === 'they_owe_me') {
+    for (const elem of debts) {
+      if (elem.contact_id !== contactId) continue;
+      const balance = elem.amount - elem.paid;
+      if (elem.direction === 'they_owe_me') {
         total += balance;
       } else {
         total -= balance;
@@ -72,8 +72,8 @@ export function useContacts() {
   }
 
   const textToFind = search.toLowerCase();
-  const list = contacts.filter((contact) => {
-    return contact.name.toLowerCase().includes(textToFind);
+  const list = contacts.filter((elem) => {
+    return elem.name.toLowerCase().includes(textToFind);
   });
 
   function openForm() {
@@ -84,15 +84,11 @@ export function useContacts() {
     setOpen(false);
   }
 
-  function sendForm(form: z.infer<typeof schema>) {
-    add.mutate(form);
-  }
-
-  function clickOutside(event: React.MouseEvent<HTMLDivElement>) {
+  function clickOutside(event) {
     if (event.target === event.currentTarget) closeForm();
   }
 
-  function searchText(event: React.ChangeEvent<HTMLInputElement>) {
+  function searchText(event) {
     setSearch(event.target.value);
   }
 
@@ -100,7 +96,9 @@ export function useContacts() {
     remove.mutate(id);
   }
 
-  const onSubmit = handleSubmit(sendForm);
+  const onSubmit = handleSubmit(function sendForm(form) {
+    add.mutate(form);
+  });
 
   return {
     t,

@@ -13,7 +13,7 @@ const schema = z.object({
 export function useFolderDetails(debts) {
   const [selected, setSelected] = useState({ id: null, name: '' });
   const dialog = useRef(null);
-  const list = debts.filter((debt) => debt.folder_id === selected.id);
+  const list = debts.filter((elem) => elem.folder_id === selected.id);
 
   function openDetails(folder) {
     setSelected(folder);
@@ -59,9 +59,9 @@ export function useFolders() {
 
   function sumFolder(folderId, direction) {
     let total = 0;
-    for (const debt of debts) {
-      if (debt.folder_id === folderId && debt.direction === direction) {
-        total += debt.amount - debt.paid;
+    for (const elem of debts) {
+      if (elem.folder_id === folderId && elem.direction === direction) {
+        total += elem.amount - elem.paid;
       }
     }
     return total;
@@ -77,11 +77,7 @@ export function useFolders() {
     setOpen(false);
   }
 
-  function sendForm(form: z.infer<typeof schema>) {
-    add.mutate(form);
-  }
-
-  function clickOutside(event: React.MouseEvent<HTMLDivElement>) {
+  function clickOutside(event) {
     if (event.target === event.currentTarget) closeForm();
   }
 
@@ -89,7 +85,9 @@ export function useFolders() {
     remove.mutate(id);
   }
 
-  const onSubmit = handleSubmit(sendForm);
+  const onSubmit = handleSubmit(function sendForm(form) {
+    add.mutate(form);
+  });
 
   return {
     t,

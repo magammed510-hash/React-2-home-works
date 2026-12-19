@@ -17,6 +17,7 @@ const Layout = () => {
     errors,
     direction,
     mutation,
+    changeDate,
     openBorrow,
     openLend,
     selectBorrow,
@@ -34,9 +35,9 @@ const Layout = () => {
 
         <p className="brand">ADL 5:8</p>
         <nav>
-          {menu.map((item) => (
-            <NavLink key={item} to={`/${item}`} className="nav">
-              {t(item)}
+          {menu.map((elem) => (
+            <NavLink key={elem} to={`/${elem}`} className={() => 'nav'}>
+              {t(elem)}
             </NavLink>
           ))}
         </nav>
@@ -50,7 +51,7 @@ const Layout = () => {
 
       <main className="main">
         <header className="header">
-          <Link to="/profile" className="avatar big">
+          <Link to="/profile" className="big-avatar">
             {user.username[0]}
           </Link>
         </header>
@@ -68,7 +69,7 @@ const Layout = () => {
             {t('addDebt')}
           </button>
         </div>
-        <dialog ref={dialog} className="payment-dialog debt-dialog" onClick={clickOutside}>
+        <dialog ref={dialog} className="debt-dialog" onClick={clickOutside}>
           <form
             className="modal"
             onSubmit={onSubmit}
@@ -80,8 +81,8 @@ const Layout = () => {
             <label>{t('personName')} *</label>
             <input list="people" placeholder={t('typeName')} {...register('name')} />
             <datalist id="people">
-              {contacts.map((contact) => (
-                <option key={contact.id} value={contact.name} />
+              {contacts.map((elem) => (
+                <option key={elem.id} value={elem.name} />
               ))}
             </datalist>
             {errors.name && <p className="field-error">{t(errors.name.message)}</p>}
@@ -101,14 +102,14 @@ const Layout = () => {
                 <div className="switch">
                   <button
                     type="button"
-                    className={direction === 'i_owe_them' ? 'on red' : 'red'}
+                    className="red" aria-pressed={direction === 'i_owe_them'}
                     onClick={selectBorrow}
                   >
                     {t('iOwe')}
                   </button>
                   <button
                     type="button"
-                    className={direction === 'they_owe_me' ? 'on green' : 'green'}
+                    className="green" aria-pressed={direction === 'they_owe_me'}
                     onClick={selectLend}
                   >
                     {t('owesMe')}
@@ -120,15 +121,21 @@ const Layout = () => {
             <label>{t('folder')}</label>
             <select {...register('folder')}>
               <option value="">{t('none')}</option>
-              {folders.map((folder) => (
-                <option key={folder.id} value={folder.id}>
-                  {folder.name}
+              {folders.map((elem) => (
+                <option key={elem.id} value={elem.id}>
+                  {elem.name}
                 </option>
               ))}
             </select>
 
             <label>{t('dueDate')}</label>
-            <input type="date" {...register('date')} />
+            <input
+              type="date"
+              min="0001-01-01"
+              max="9999-12-31"
+              {...register('date', { onChange: changeDate })}
+            />
+            {errors.date && <p className="field-error">{t('badDate')}</p>}
 
             <label>{t('description')}</label>
             <textarea

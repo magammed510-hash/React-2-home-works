@@ -24,6 +24,7 @@ export default {
   amount: 'Маблағ',
   progress: 'Пешрафт',
   dueDate: 'Мӯҳлат',
+  badDate: 'Санаи дурустро бо соли чоррақама интихоб кунед.',
   description: 'Тавсиф',
   actions: 'Амалҳо',
   pay: 'Пардохт',

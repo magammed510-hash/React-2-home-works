@@ -24,6 +24,7 @@ export default {
   amount: 'Amount',
   progress: 'Progress',
   dueDate: 'Due Date',
+  badDate: 'Choose a valid date with a four-digit year.',
   description: 'Description',
   actions: 'Actions',
   pay: 'Pay',

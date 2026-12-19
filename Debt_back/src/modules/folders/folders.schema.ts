@@ -7,5 +7,9 @@ export const createFolderSchema = z.object({
 
 export const updateFolderSchema = createFolderSchema.partial();
 
-export type CreateFolderInput = z.infer<typeof createFolderSchema>;
-export type UpdateFolderInput = z.infer<typeof updateFolderSchema>;
+export type CreateFolderInput = {
+  name: string;
+  color?: string;
+};
+
+export type UpdateFolderInput = Partial<CreateFolderInput>;

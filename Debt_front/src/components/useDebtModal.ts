@@ -11,7 +11,7 @@ const schema = z.object({
   amount: z.coerce.number().positive('badAmount'),
   direction: z.string(),
   folder: z.string(),
-  date: z.string(),
+  date: z.iso.date().or(z.literal('')),
   description: z.string(),
 });
 
@@ -45,7 +45,7 @@ export function useDebtModal(enabled: boolean) {
 
   async function saveDebt(form) {
     const name = form.name.toLowerCase();
-    let contact = contacts.find((person) => person.name.toLowerCase() === name);
+    let contact = contacts.find((elem) => elem.name.toLowerCase() === name);
 
     if (!contact) {
       contact = await addContact({
@@ -74,6 +74,10 @@ export function useDebtModal(enabled: boolean) {
 
   const errors = formState.errors;
   const direction = useWatch({ control, name: 'direction' });
+
+  function changeDate() {
+    if (mutation.isError) mutation.reset();
+  }
 
   function openDebt(direction) {
     mutation.reset();
@@ -106,7 +110,7 @@ export function useDebtModal(enabled: boolean) {
     setValue('direction', 'they_owe_me');
   }
 
-  function clickOutside(event: React.MouseEvent<HTMLDialogElement>) {
+  function clickOutside(event) {
     if (event.target === event.currentTarget) onClose();
   }
 
@@ -121,6 +125,7 @@ export function useDebtModal(enabled: boolean) {
     errors,
     direction,
     mutation,
+    changeDate,
     openBorrow,
     openLend,
     selectBorrow,

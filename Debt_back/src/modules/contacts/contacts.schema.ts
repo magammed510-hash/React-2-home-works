@@ -10,5 +10,12 @@ export const createContactSchema = z.object({
 
 export const updateContactSchema = createContactSchema.partial();
 
-export type CreateContactInput = z.infer<typeof createContactSchema>;
-export type UpdateContactInput = z.infer<typeof updateContactSchema>;
+export type CreateContactInput = {
+  name: string;
+  phone?: string;
+  email?: string;
+  note?: string;
+  folder_id?: string;
+};
+
+export type UpdateContactInput = Partial<CreateContactInput>;

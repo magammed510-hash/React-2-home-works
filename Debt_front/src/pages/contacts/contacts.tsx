@@ -49,18 +49,18 @@ const Contacts = () => {
             </tr>
           </thead>
           <tbody>
-            {list.map((contact) => (
-              <tr key={contact.id}>
-                <td>{contact.name}</td>
-                <td>{contact.phone}</td>
+            {list.map((elem) => (
+              <tr key={elem.id}>
+                <td>{elem.name}</td>
+                <td>{elem.phone}</td>
                 <td>
-                  {money(netTotal(contact.id))} <small>TJS</small>
+                  {money(netTotal(elem.id))} <small>TJS</small>
                 </td>
-                <td>{contact.note}</td>
+                <td>{elem.note}</td>
                 <td>
                   <button
-                    className="small danger"
-                    onClick={() => removeContact(contact.id)}
+                    className="danger"
+                    onClick={() => removeContact(elem.id)}
                   >
                     {t('delete')}
                   </button>
@@ -69,7 +69,7 @@ const Contacts = () => {
             ))}
           </tbody>
         </table>
-        {list.length === 0 && <p className="center muted">{t('empty')}</p>}
+        {list.length === 0 && <p className="empty">{t('empty')}</p>}
       </div>
 
       {open && (
@@ -90,9 +90,9 @@ const Contacts = () => {
             <label>{t('folder')}</label>
             <select {...register('folder')}>
               <option value="">{t('none')}</option>
-              {folders.map((folder) => (
-                <option key={folder.id} value={folder.id}>
-                  {folder.name}
+              {folders.map((elem) => (
+                <option key={elem.id} value={elem.id}>
+                  {elem.name}
                 </option>
               ))}
             </select>

@@ -53,7 +53,7 @@ const Login = () => {
           <p className="error">{apiErrorMessage(mutation.error)}</p>
         )}
 
-        <button type="submit" className="btn big" disabled={mutation.isPending}>
+        <button type="submit" className="login-btn" disabled={mutation.isPending}>
           {mutation.isPending ? t('loading') : t('login')}
         </button>
       </form>

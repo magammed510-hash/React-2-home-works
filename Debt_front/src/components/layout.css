@@ -45,7 +45,7 @@
   text-decoration: underline;
 }
 
-.nav.active {
+.nav[aria-current="page"] {
   font-weight: bold;
   background: #eaf1fe;
   color: #205bb5;
@@ -96,7 +96,11 @@
   align-items: center;
 }
 
-.card {
+.card,
+.stat,
+.folder,
+.profile-link,
+.profile-top {
   background: #ffffff;
   border: 1px solid #c4c9d0;
   border-radius: 3px;
@@ -288,7 +292,8 @@ td .muted {
   z-index: 10;
 }
 
-.modal {
+.modal,
+.small-modal {
   width: 100%;
   max-width: 960px;
   max-height: 92vh;
@@ -304,7 +309,8 @@ td .muted {
   max-width: 480px;
 }
 
-.payment-dialog {
+.payment-dialog,
+.debt-dialog {
   width: 94vw;
   max-width: 480px;
   padding: 0;
@@ -319,7 +325,8 @@ td .muted {
   max-width: 960px;
 }
 
-.payment-dialog::backdrop {
+.payment-dialog::backdrop,
+.debt-dialog::backdrop {
   background: rgba(0, 0, 0, 0.45);
 }
 
@@ -331,14 +338,18 @@ td .muted {
   margin: 0 0 30px;
 }
 
-.modal label {
+.modal label,
+.small-modal label {
   color: #555;
   margin-bottom: 10px;
 }
 
 .modal input,
+.small-modal input,
 .modal select,
-.modal textarea {
+.small-modal select,
+.modal textarea,
+.small-modal textarea {
   margin-bottom: 20px;
 }
 
@@ -379,11 +390,11 @@ td .muted {
   border-radius: 0 3px 3px 0;
 }
 
-.switch .red.on {
+.switch .red[aria-pressed="true"] {
   background: #fde8e8;
 }
 
-.switch .green.on {
+.switch .green[aria-pressed="true"] {
   background: #e3f5ec;
 }
 
@@ -402,7 +413,7 @@ td .muted {
   color: #e5e7eb;
 }
 
-:where(body.dark) .nav.active {
+:where(body.dark) .nav[aria-current="page"] {
   background: #1f2a44;
 }
 
@@ -415,7 +426,11 @@ td .muted {
   color: #9ca3af;
 }
 
-:where(body.dark) .card {
+:where(body.dark) .card,
+:where(body.dark) .stat,
+:where(body.dark) .folder,
+:where(body.dark) .profile-link,
+:where(body.dark) .profile-top {
   background: #1b1f29;
   border: 1px solid #2c3240;
 }
@@ -442,16 +457,19 @@ td .muted {
   color: #e5e7eb;
 }
 
-:where(body.dark) .modal {
+:where(body.dark) .modal,
+:where(body.dark) .small-modal {
   background: #1b1f29;
 }
 
-:where(body.dark) .payment-dialog {
+:where(body.dark) .payment-dialog,
+:where(body.dark) .debt-dialog {
   background: #1b1f29;
   color: #e5e7eb;
 }
 
-:where(body.dark) .modal label {
+:where(body.dark) .modal label,
+:where(body.dark) .small-modal label {
   color: #9ca3af;
 }
 
@@ -459,15 +477,15 @@ td .muted {
   background: #1b1f29;
 }
 
-:where(body.dark) .switch .red.on {
+:where(body.dark) .switch .red[aria-pressed="true"] {
   background: #3a1d20;
 }
 
-:where(body.dark) .switch .green.on {
+:where(body.dark) .switch .green[aria-pressed="true"] {
   background: #173327;
 }
 
-body.dark .nav.active {
+body.dark .nav[aria-current="page"] {
   color: #8cbaff;
 }
 

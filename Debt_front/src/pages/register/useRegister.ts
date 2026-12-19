@@ -52,11 +52,9 @@ export function useRegister() {
     setShow(!show);
   }
 
-  function sendForm(form: z.infer<typeof schema>) {
+  const onSubmit = handleSubmit(function sendForm(form) {
     mutation.mutate(form);
-  }
-
-  const onSubmit = handleSubmit(sendForm);
+  });
 
   return { register, errors, show, showPass, onSubmit, mutation, bar };
 }

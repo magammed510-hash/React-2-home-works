@@ -8,7 +8,7 @@ export const validateBody =
     const result = schema.safeParse(req.body);
     if (!result.success) {
       const message = result.error.issues
-        .map((issue) => `${issue.path.join('.') || 'body'}: ${issue.message}`)
+        .map((elem) => `${elem.path.join('.') || 'body'}: ${elem.message}`)
         .join('; ');
       throw new AppError(message || 'Validation failed', 422);
     }
